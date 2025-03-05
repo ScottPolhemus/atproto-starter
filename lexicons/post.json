@@ -1,0 +1,28 @@
+{
+  "lexicon": 1,
+  "id": "us.polhem.atproto-starter.post",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "Record describing a simple text post for atproto-starter app.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": [
+          "content",
+          "createdAt"
+        ],
+        "properties": {
+          "content": {
+            "type": "string",
+            "maxLength": 100000
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "datetime"
+          }
+        }
+      }
+    }
+  }
+}
