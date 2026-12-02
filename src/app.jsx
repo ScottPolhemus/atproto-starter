@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Router, Link } from 'wouter'
 
+import { useHashLocation } from './hooks/hash-location'
 import { OAuthProvider } from './hooks/oauth'
 import { ATProtoProvider } from './hooks/atproto'
 import PageRouter from './components/router.jsx'
@@ -15,7 +16,8 @@ export default function AppLayout() {
   return (
     <OAuthProvider>
       <ATProtoProvider>
-        <Router>
+        {/* Hash routing: GitHub Pages can't serve index.html for subpaths */}
+        <Router hook={useHashLocation}>
           <Seo />
           <main role="main" className="wrapper">
             <PageRouter />
