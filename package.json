@@ -4,10 +4,12 @@
   "description": "A simple React single page app, built with Vite and React.",
   "type": "module",
   "scripts": {
+    "prestart": "npm run build-lexicons",
     "start": "vite",
+    "prebuild": "npm run build-lexicons",
     "build": "vite build",
     "serve": "vite preview",
-    "build-lexicons": "lex build --clear --pretty",
+    "build-lexicons": "lex build --clear --pretty --out ./src/__generated__",
     "update-lexicons": "lex install --update && npm run build-lexicons"
   },
   "dependencies": {

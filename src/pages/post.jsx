@@ -4,9 +4,9 @@ import Markdown from 'react-markdown'
 
 import { useATProto } from '../hooks/atproto'
 // Generated schema for Bluesky's "getProfile" API (see lexicons.json)
-import getProfile from '../lexicons/app/bsky/actor/getProfile'
+import getProfile from '../__generated__/app/bsky/actor/getProfile'
 // Generated schema for the app's custom "post" lexicon (see lexicons/us/polhem/atproto-starter/post.json)
-import post from '../lexicons/us/polhem/atproto-starter/post'
+import post from '../__generated__/us/polhem/atproto-starter/post'
 
 /*
  * "Post" page component (mounted to "/post" route in src/components/router.jsx)

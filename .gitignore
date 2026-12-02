@@ -4,3 +4,5 @@ web_modules
 .firebaserc
 .glitchdotcom.json
 build
+# Generated lexicon code (run "npm run build-lexicons")
+src/__generated__

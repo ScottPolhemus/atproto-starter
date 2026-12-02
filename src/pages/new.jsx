@@ -6,7 +6,7 @@ import { l } from '@atproto/lex'
 import { useATProto } from '../hooks/atproto'
 import { parseAtProtoUri } from '../utils/atproto'
 // Generated schema for the app's custom "post" lexicon (see lexicons/us/polhem/atproto-starter/post.json)
-import post from '../lexicons/us/polhem/atproto-starter/post'
+import post from '../__generated__/us/polhem/atproto-starter/post'
 
 /*
  * "New post" page component (mounted to "/new" route in src/components/router.jsx)

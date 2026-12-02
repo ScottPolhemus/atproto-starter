@@ -3,7 +3,7 @@ import { Client } from '@atproto/lex'
 
 import { useOAuth } from './oauth'
 // Generated schema for Bluesky's "getProfile" API (see lexicons.json)
-import getProfile from '../lexicons/app/bsky/actor/getProfile'
+import getProfile from '../__generated__/app/bsky/actor/getProfile'
 
 /*
  * This file defines a React context, provider component,
