@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'wouter'
 import Markdown from 'react-markdown'
 
 import { useATProto } from '../hooks/atproto'
+// Generated schema for the app's custom "post" lexicon (see lexicons/post.json)
+import post from '../lexicons/us/polhem/atproto-starter/post'
 
 /*
  * "Post" page component (mounted to "/post" route in src/components/router.jsx)
@@ -13,9 +15,10 @@ import { useATProto } from '../hooks/atproto'
 
 export default function ViewPost() {
   const [params] = useSearchParams()
-  const { agent, atProtoStarter } = useATProto()
+  const { agent, lexClient } = useATProto()
   const [profile, setProfile] = React.useState()
-  const [post, setPost] = React.useState()
+  const [record, setRecord] = React.useState()
+  const [error, setError] = React.useState()
   const [view, setView] = React.useState('pretty')
 
   const repo = params.get('repo')
@@ -37,23 +40,27 @@ export default function ViewPost() {
   // Fetch post details
   React.useEffect(
     function () {
-      if (atProtoStarter && repo && rkey && !post) {
-        atProtoStarter.post
-          .get({
-            repo,
-            rkey,
-          })
-          .then(setPost)
+      if (lexClient && repo && rkey && !record) {
+        // Fetch the record and validate it against the "post" lexicon.
+        // This throws if the record is missing or doesn't match the schema.
+        lexClient
+          .get(post, { repo, rkey })
+          .then(setRecord)
+          .catch(setError)
       }
     },
-    [atProtoStarter, repo, rkey, post]
+    [lexClient, repo, rkey, record]
   )
 
   const onChangeView = React.useCallback(function (event) {
     setView(event.target.value)
   }, [])
 
-  if (!profile || !post) {
+  if (error) {
+    return <p>Could not load post: {error.message}</p>
+  }
+
+  if (!profile || !record) {
     return <p>Loading...</p>
   }
 
@@ -70,7 +77,7 @@ export default function ViewPost() {
           src={profile.avatar}
         />
         <h2>
-          {new Date(post.value.createdAt).toLocaleDateString(undefined, {
+          {new Date(record.value.createdAt).toLocaleDateString(undefined, {
             weekday: 'long',
             year: 'numeric',
             month: 'long',
@@ -105,10 +112,12 @@ export default function ViewPost() {
         </label>
       </div>
       {view === 'pretty' && (
-        <Markdown className="content-pretty">{post.value.content}</Markdown>
+        <div className="content-pretty">
+          <Markdown>{record.value.content}</Markdown>
+        </div>
       )}
       {view === 'raw' && (
-        <pre className="content-raw">{JSON.stringify(post, null, 2)}</pre>
+        <pre className="content-raw">{JSON.stringify(record, null, 2)}</pre>
       )}
     </>
   )

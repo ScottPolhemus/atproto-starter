@@ -8,11 +8,18 @@ Remember that all PDS data is public. Other ATProto apps can access all the data
 
 ## Development
 
-After modifying the lexicon definitions, open a __terminal__ and run the following command:
+After modifying the lexicon definitions, run the following command:
 
 ```
-npm run build-lexicons && refresh
+npm run build-lexicons
 ```
 
-- The `build-lexicons` script (defined in package.json) uses the `lex` cli tool to generate an API client for handling the app's custom resources.
-- The `refresh` command instructs Glitch to refresh the project editor to reflect newly-generated files.
+The `build-lexicons` script (defined in package.json) uses the `lex` CLI from the [`@atproto/lex`](https://github.com/bluesky-social/atproto/tree/main/packages/lex/lex) package to generate a TypeScript schema for each lexicon in `src/lexicons`. Import a schema's default export and pass it to the `lexClient` (see `src/hooks/atproto.jsx`) to create, read, list, or delete records:
+
+```js
+import post from '../lexicons/us/polhem/atproto-starter/post'
+
+const { records } = await lexClient.list(post, { repo: 'polhem.us' })
+```
+
+The generated schemas also validate data. For example, `post.$validate(data)` throws an error if `data` doesn't match the lexicon.

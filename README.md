@@ -10,7 +10,7 @@ Keep in mind that all data in a user's repo is publicly accessible.
 
 ## What's included?
 
-The app demonstrates usage of the `@atproto/browser-oauth-client` package for authentication, the `@atproto/api` package for reading & writing user data via AT Protocol, and the `@atproto/lex-cli` package for generating an API client to handle your own custom data types.
+The app demonstrates usage of the `@atproto/oauth-client-browser` package for authentication, the `@atproto/api` package for reading Bluesky data (like user profiles), and the `@atproto/lex` package for generating type-safe schemas and reading & writing records that use your own custom data types.
 
 ### User Authentication with OAuth
 
@@ -20,13 +20,25 @@ ATProto's OAuth implementation requires a metadata file to be served as JSON fro
 
 ### AT Protocol APIs
 
-The ATProto API Agent is initialized in the ATProtoProvider component in `src/hooks/atproto.jsx` and exposed to components as the `agent` context value. This agent handles accessing and manipulating resources from AT Protocol PDS repos using API methods under the `com.atproto` or `app.bsky` namespaces.
+The ATProto API Agent is initialized in the ATProtoProvider component in `src/hooks/atproto.jsx` and exposed to components as the `agent` context value. This agent provides ready-made methods for the `com.atproto` and `app.bsky` namespaces, such as `agent.getProfile()`.
 
-You can also define custom lexicons and use them through a similar API client interface. This is initialized in the ATProtoProvider and exposed as the `atProtoStarter` context value.
+The ATProtoProvider also creates a `Client` from `@atproto/lex`, exposed as the `lexClient` context value. Pass it one of the app's generated lexicon schemas to work with those records:
+
+```js
+import { l } from '@atproto/lex'
+import post from '../lexicons/us/polhem/atproto-starter/post'
+
+await lexClient.create(post, { content: 'Hello!', createdAt: l.currentDatetimeString() })
+await lexClient.get(post, { repo: 'polhem.us', rkey: '3lhbmvufpft2h' })
+await lexClient.list(post, { repo: 'polhem.us' })
+await lexClient.delete(post, { repo: 'polhem.us', rkey: '3lhbmvufpft2h' })
+```
+
+Records you read are checked against the lexicon, so your code can trust their shape.
 
 ### Custom Lexicons
 
-The `lexicons` top-level folder contains JSON files defining new lexicons, i.e. custom data types. See additional info in the `lexicons/LEXICONS-README.md` file.
+The `lexicons` top-level folder contains JSON files defining new lexicons, i.e. custom data types. The `lex build` command turns them into TypeScript schemas in `src/lexicons`. See additional info in the `lexicons/LEXICONS-README.md` file.
 
 ## What's NOT included?
 

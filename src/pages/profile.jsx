@@ -4,6 +4,8 @@ import { Link, useSearchParams } from 'wouter'
 import { useATProto } from '../hooks/atproto'
 import { useOAuth } from '../hooks/oauth'
 import { parseAtProtoUri } from '../utils/atproto'
+// Generated schema for the app's custom "post" lexicon (see lexicons/post.json)
+import post from '../lexicons/us/polhem/atproto-starter/post'
 
 /*
  * "Profile" page component (mounted to "/profile" route in src/components/router.jsx)
@@ -15,7 +17,7 @@ import { parseAtProtoUri } from '../utils/atproto'
 export default function Profile() {
   const [params] = useSearchParams()
   const { session } = useOAuth()
-  const { agent, atProtoStarter, accountProfile } = useATProto()
+  const { agent, lexClient } = useATProto()
   const [profile, setProfile] = React.useState()
   const [posts, setPosts] = React.useState()
   const [postsLoading, setPostsLoading] = React.useState(false)
@@ -41,26 +43,24 @@ export default function Profile() {
     function () {
       setPostsLoading(true)
 
-      atProtoStarter.post
-        .list({
-          repo: actor,
-        })
-        .then((response) => {
-          setPosts(response.records)
-          setPostsLoading(false)
-        })
+      // List records in the user's "us.polhem.atproto-starter.post" collection.
+      // Each record is checked against the lexicon and has a "valid" flag.
+      lexClient.list(post, { repo: actor }).then((response) => {
+        setPosts(response.records)
+        setPostsLoading(false)
+      })
     },
-    [atProtoStarter, actor]
+    [lexClient, actor]
   )
 
-  // Fetch initial user posts once atProtoStarter client is initialized
+  // Fetch initial user posts once lexClient is initialized
   React.useEffect(
     function () {
-      if (atProtoStarter && typeof posts === 'undefined' && !postsLoading) {
+      if (lexClient && typeof posts === 'undefined' && !postsLoading) {
         refreshPosts()
       }
     },
-    [atProtoStarter, posts, postsLoading, refreshPosts]
+    [lexClient, posts, postsLoading, refreshPosts]
   )
 
   const deletePost = React.useCallback(
@@ -70,15 +70,10 @@ export default function Profile() {
           'Are you sure you want to delete this post? This cannot be undone.'
         )
       ) {
-        atProtoStarter.post
-          .delete({
-            repo,
-            rkey,
-          })
-          .then(refreshPosts)
+        lexClient.delete(post, { repo, rkey }).then(refreshPosts)
       }
     },
-    [atProtoStarter]
+    [lexClient, refreshPosts]
   )
 
   if (!profile) {
@@ -113,15 +108,21 @@ export default function Profile() {
       )}
       {!!posts?.length && (
         <ul>
-          {posts.map(({ uri, value }) => {
+          {posts.map(({ uri, value, valid }) => {
             const { rkey } = parseAtProtoUri(uri)
 
             return (
               <li key={rkey}>
-                <p className="post-preview">
-                  {value.content.slice(0, 300)}
-                  {value.content.length > 300 && '…'}
-                </p>
+                {valid ? (
+                  <p className="post-preview">
+                    {value.content.slice(0, 300)}
+                    {value.content.length > 300 && '…'}
+                  </p>
+                ) : (
+                  <p className="post-preview">
+                    <em>This record doesn't match the post lexicon.</em>
+                  </p>
+                )}
                 <div className="post-footer">
                   <p>
                     <Link href={`/post?repo=${actor}&rkey=${rkey}`}>

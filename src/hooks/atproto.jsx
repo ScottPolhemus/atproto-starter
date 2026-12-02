@@ -1,7 +1,7 @@
 import * as React from 'react'
 import { Agent } from '@atproto/api'
+import { Client } from '@atproto/lex'
 
-import { UsPolhemAtprotoStarterNS } from '../__generated__/lexicons'
 import { useOAuth } from './oauth'
 
 /*
@@ -17,8 +17,8 @@ export function ATProtoProvider({ children }) {
 
   // "agent" is the primary API client for handling common ATProto and Bluesky resources
   const [agent, setAgent] = React.useState()
-  // "atprotoStarter" is an API client for handling lexicons specific to this app
-  const [atProtoStarter, setAtProtoStarter] = React.useState()
+  // "lexClient" is a generic client for reading & writing records using the app's own lexicons (see src/lexicons)
+  const [lexClient, setLexClient] = React.useState()
   // We fetch the logged-in user's profile automatically and store it as "accountProfile"
   const [accountProfile, setAccountProfile] = React.useState()
   // The "loading" state is used to control execution of the init effect below
@@ -41,14 +41,14 @@ export function ATProtoProvider({ children }) {
             .then((response) => {
               setAccountProfile(response.data)
               setAgent(agentWithSession)
-              setAtProtoStarter(new UsPolhemAtprotoStarterNS(agentWithSession))
+              setLexClient(new Client(session))
               setLoading(false)
             })
         } else {
           // Fall back to unauthenticated agent using cache-enabled public.api.bsky.app endpoints
           setAgent(new Agent('https://public.api.bsky.app'))
           // Use non-cached bsky.social endpoints for reading from custom lexicon collections
-          setAtProtoStarter(new UsPolhemAtprotoStarterNS(new Agent('https://bsky.social')))
+          setLexClient(new Client('https://bsky.social'))
           setLoading(false)
         }
       }
@@ -57,7 +57,7 @@ export function ATProtoProvider({ children }) {
   )
 
   return (
-    <atProtoContext.Provider value={{ agent, accountProfile, atProtoStarter }}>
+    <atProtoContext.Provider value={{ agent, accountProfile, lexClient }}>
       {children}
     </atProtoContext.Provider>
   )

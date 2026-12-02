@@ -2,35 +2,35 @@
   "name": "atproto-starter",
   "version": "0.0.5",
   "description": "A simple React single page app, built with Vite and React.",
+  "type": "module",
   "scripts": {
     "start": "vite",
     "build": "vite build",
     "serve": "vite preview",
-    "build-lexicons": "lex gen-api --yes ./src/__generated__/lexicons ./lexicons/*"
+    "build-lexicons": "lex build --clear --pretty"
   },
   "dependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-spring": "^9.7.5",
-    "wouter": "^3.5.1",
-    "react-helmet-async": "^2.0.5",
-    "@vitejs/plugin-react": "^4.3.4",
-    "@atproto/oauth-client-browser": "^0.3.7",
-    "@atproto/api": "^0.13.29",
-    "@atproto/lex-cli": "^0.5.6",
-    "@atproto/xrpc": "^0.6.6",
-    "react-markdown": "^9.0.3",
-    "@fontsource/hanken-grotesk": "^5.3.0"
+    "@atproto/api": "^0.32.11",
+    "@atproto/oauth-client-browser": "^0.5.20",
+    "@fontsource/hanken-grotesk": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-helmet-async": "^3.2.0",
+    "react-markdown": "^10.1.0",
+    "react-spring": "^10.0.4",
+    "wouter": "^3.13.0"
   },
   "devDependencies": {
-    "vite": "^4.0.0"
+    "@atproto/lex": "^0.8.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
   },
   "browserslist": [
     ">0.2%",
     "not dead"
   ],
   "engines": {
-    "node": "16.x"
+    "node": ">=22"
   },
   "repository": {
     "url": "https://glitch.com/edit/#!/atproto-starter"
