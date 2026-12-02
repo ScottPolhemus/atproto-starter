@@ -26,10 +26,10 @@ After modifying the app's lexicon definitions, run the following command:
 npm run build-lexicons
 ```
 
-The `build-lexicons` script (defined in package.json) uses the `lex` CLI to generate a TypeScript schema for each lexicon in `src/__generated__`. Import a schema's default export and pass it to the `lexClient` (see `src/hooks/atproto.jsx`) to create, read, list, or delete records:
+The `build-lexicons` script (defined in package.json) uses the `lex` CLI to generate a TypeScript schema for each lexicon in `src/__generated__/lexicons`. Import a schema's default export and pass it to the `lexClient` (see `src/hooks/atproto.jsx`) to create, read, list, or delete records:
 
 ```js
-import post from '../__generated__/us/polhem/atproto-starter/post'
+import post from '../__generated__/lexicons/us/polhem/atproto-starter/post'
 
 const { records } = await lexClient.list(post, { repo: 'polhem.us' })
 ```

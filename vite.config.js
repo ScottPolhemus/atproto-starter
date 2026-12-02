@@ -61,7 +61,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(process.cwd(), 'src'),
-      '@lexicons': path.resolve(process.cwd(), 'src/__generated__'),
+      '@lexicons': path.resolve(process.cwd(), 'src/__generated__/lexicons'),
     }
   },
   plugins: [react(), oAuthClientMetadata()],

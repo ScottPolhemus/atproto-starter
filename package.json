@@ -9,7 +9,7 @@
     "prebuild": "npm run build-lexicons",
     "build": "vite build",
     "serve": "vite preview",
-    "build-lexicons": "lex build --clear --pretty --out ./src/__generated__",
+    "build-lexicons": "lex build --clear --pretty --out ./src/__generated__/lexicons",
     "update-lexicons": "lex install --update && npm run build-lexicons"
   },
   "dependencies": {

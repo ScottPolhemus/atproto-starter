@@ -5,9 +5,9 @@ import { useATProto } from '../hooks/atproto'
 import { useOAuth } from '../hooks/oauth'
 import { parseAtProtoUri } from '../utils/atproto'
 // Generated schema for Bluesky's "getProfile" API (see lexicons.json)
-import getProfile from '../__generated__/app/bsky/actor/getProfile'
+import getProfile from '../__generated__/lexicons/app/bsky/actor/getProfile'
 // Generated schema for the app's custom "post" lexicon (see lexicons/us/polhem/atproto-starter/post.json)
-import post from '../__generated__/us/polhem/atproto-starter/post'
+import post from '../__generated__/lexicons/us/polhem/atproto-starter/post'
 
 /*
  * "Profile" page component (mounted to "/profile" route in src/components/router.jsx)

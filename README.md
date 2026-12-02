@@ -25,7 +25,7 @@ Two `Client` instances from `@atproto/lex` are created in the ATProtoProvider co
 `bskyClient` calls Bluesky APIs, such as fetching a user's profile:
 
 ```js
-import getProfile from '../__generated__/app/bsky/actor/getProfile'
+import getProfile from '../__generated__/lexicons/app/bsky/actor/getProfile'
 
 const profile = await bskyClient.call(getProfile, { actor: 'polhem.us' })
 ```
@@ -34,7 +34,7 @@ const profile = await bskyClient.call(getProfile, { actor: 'polhem.us' })
 
 ```js
 import { l } from '@atproto/lex'
-import post from '../__generated__/us/polhem/atproto-starter/post'
+import post from '../__generated__/lexicons/us/polhem/atproto-starter/post'
 
 await lexClient.create(post, { content: 'Hello!', createdAt: l.currentDatetimeString() })
 await lexClient.get(post, { repo: 'polhem.us', rkey: '3lhbmvufpft2h' })
@@ -46,7 +46,7 @@ Responses are checked against the lexicons, so your code can trust their shape.
 
 ### Lexicons
 
-The `lexicons` top-level folder contains the JSON lexicon files the app uses: the app's own custom data types (under `lexicons/us/polhem`) and the Bluesky lexicons it depends on (under `lexicons/app` and `lexicons/com`). The `lex build` command turns them into TypeScript schemas in `src/__generated__` (not committed to git; regenerated automatically when you run `npm start` or `npm run build`). See additional info in the `lexicons/LEXICONS-README.md` file.
+The `lexicons` top-level folder contains the JSON lexicon files the app uses: the app's own custom data types (under `lexicons/us/polhem`) and the Bluesky lexicons it depends on (under `lexicons/app` and `lexicons/com`). The `lex build` command turns them into TypeScript schemas in `src/__generated__/lexicons` (not committed to git; regenerated automatically when you run `npm start` or `npm run build`). See additional info in the `lexicons/LEXICONS-README.md` file.
 
 ## What's NOT included?
 
