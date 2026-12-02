@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react'
 // Vite plugin for generating OAuth client metadata for AT Protocol
 function oAuthClientMetadata() {
   // Full hostname for the deployed app, used for OAuth configuration. Override with the APP_HOST env var for a different domain.
-  const VITE_APP_HOST = process.env.APP_HOST || 'https://scottpolhemus.github.io/atproto-starter'
+  const VITE_APP_HOST = process.env.APP_HOST || 'https://atproto-starter.polhem.us'
 
   // https://github.com/bluesky-social/atproto/tree/main/packages/oauth/oauth-client-browser#setup
   const metadata = {
