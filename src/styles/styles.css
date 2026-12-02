@@ -150,11 +150,6 @@ a:hover {
   text-align: center;
 }
 
-.intro h1 {
-  /* Scale with the screen width so "AT Protocol!" fits on one line on phones */
-  font-size: clamp(40px, 15vw, 72px);
-}
-
 .login {
   max-width: 500px;
   margin: auto;
