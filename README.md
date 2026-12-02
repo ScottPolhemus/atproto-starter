@@ -1,6 +1,6 @@
 # AT Protocol Starter
 
-This project contains a starter single-page web app (SPA) for building with AT Protocol, remixed from the [Glitch Hello React](https://glitch.com/~glitch-hello-react) project template. If you're just getting started with React development, I'd suggest familiarizing yourself with that project first.
+This project contains a starter single-page web app (SPA) for building with AT Protocol, remixed from the [Glitch Hello React](https://github.com/glitchdotcom/glitch-hello-react) project template. If you're just getting started with React development, I'd suggest familiarizing yourself with that project first.
 
 AT Protocol is the open-source, decentralized networking technology built by [Bluesky](https://bsky.social) which powers their social app. Check out the [official website](https://atproto.com/) to learn more.
 

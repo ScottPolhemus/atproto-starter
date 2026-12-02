@@ -25,7 +25,7 @@ export default function AppLayout() {
               <a
                 className="btn--remix"
                 target="_top"
-                href="https://glitch.com/edit/#!/atproto-starter"
+                href="https://github.com/ScottPolhemus/atproto-starter"
               >
                 <span aria-hidden="true">{"</> "}</span>
                 View Source
