@@ -5,7 +5,7 @@ import { l } from '@atproto/lex'
 
 import { useATProto } from '../hooks/atproto'
 import { parseAtProtoUri } from '../utils/atproto'
-// Generated schema for the app's custom "post" lexicon (see lexicons/post.json)
+// Generated schema for the app's custom "post" lexicon (see lexicons/us/polhem/atproto-starter/post.json)
 import post from '../lexicons/us/polhem/atproto-starter/post'
 
 /*

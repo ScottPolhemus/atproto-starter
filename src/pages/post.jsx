@@ -3,7 +3,9 @@ import { Link, useSearchParams } from 'wouter'
 import Markdown from 'react-markdown'
 
 import { useATProto } from '../hooks/atproto'
-// Generated schema for the app's custom "post" lexicon (see lexicons/post.json)
+// Generated schema for Bluesky's "getProfile" API (see lexicons.json)
+import getProfile from '../lexicons/app/bsky/actor/getProfile'
+// Generated schema for the app's custom "post" lexicon (see lexicons/us/polhem/atproto-starter/post.json)
 import post from '../lexicons/us/polhem/atproto-starter/post'
 
 /*
@@ -15,7 +17,7 @@ import post from '../lexicons/us/polhem/atproto-starter/post'
 
 export default function ViewPost() {
   const [params] = useSearchParams()
-  const { agent, lexClient } = useATProto()
+  const { bskyClient, lexClient } = useATProto()
   const [profile, setProfile] = React.useState()
   const [record, setRecord] = React.useState()
   const [error, setError] = React.useState()
@@ -27,14 +29,12 @@ export default function ViewPost() {
   // Fetch user profile
   React.useEffect(
     function () {
-      if (agent && repo && !profile) {
+      if (bskyClient && repo && !profile) {
         // Fetch requested user profile from Bluesky API
-        agent.getProfile({ actor: repo }).then((response) => {
-          setProfile(response.data)
-        })
+        bskyClient.call(getProfile, { actor: repo }).then(setProfile)
       }
     },
-    [agent, repo, profile]
+    [bskyClient, repo, profile]
   )
 
   // Fetch post details

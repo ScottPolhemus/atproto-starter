@@ -10,7 +10,7 @@ Keep in mind that all data in a user's repo is publicly accessible.
 
 ## What's included?
 
-The app demonstrates usage of the `@atproto/oauth-client-browser` package for authentication, the `@atproto/api` package for reading Bluesky data (like user profiles), and the `@atproto/lex` package for generating type-safe schemas and reading & writing records that use your own custom data types.
+The app demonstrates usage of the `@atproto/oauth-client-browser` package for authentication, and the `@atproto/lex` package for generating type-safe schemas from lexicons and using them to call Bluesky APIs and read & write records with your own custom data types.
 
 ### User Authentication with OAuth
 
@@ -20,9 +20,17 @@ ATProto's OAuth implementation requires a metadata file to be served as JSON fro
 
 ### AT Protocol APIs
 
-The ATProto API Agent is initialized in the ATProtoProvider component in `src/hooks/atproto.jsx` and exposed to components as the `agent` context value. This agent provides ready-made methods for the `com.atproto` and `app.bsky` namespaces, such as `agent.getProfile()`.
+Two `Client` instances from `@atproto/lex` are created in the ATProtoProvider component in `src/hooks/atproto.jsx`. You pass each client a generated lexicon schema that describes the API method or record type you want to use.
 
-The ATProtoProvider also creates a `Client` from `@atproto/lex`, exposed as the `lexClient` context value. Pass it one of the app's generated lexicon schemas to work with those records:
+`bskyClient` calls Bluesky APIs, such as fetching a user's profile:
+
+```js
+import getProfile from '../lexicons/app/bsky/actor/getProfile'
+
+const profile = await bskyClient.call(getProfile, { actor: 'polhem.us' })
+```
+
+`lexClient` reads & writes records in users' repos using the app's own lexicons:
 
 ```js
 import { l } from '@atproto/lex'
@@ -34,11 +42,11 @@ await lexClient.list(post, { repo: 'polhem.us' })
 await lexClient.delete(post, { repo: 'polhem.us', rkey: '3lhbmvufpft2h' })
 ```
 
-Records you read are checked against the lexicon, so your code can trust their shape.
+Responses are checked against the lexicons, so your code can trust their shape.
 
-### Custom Lexicons
+### Lexicons
 
-The `lexicons` top-level folder contains JSON files defining new lexicons, i.e. custom data types. The `lex build` command turns them into TypeScript schemas in `src/lexicons`. See additional info in the `lexicons/LEXICONS-README.md` file.
+The `lexicons` top-level folder contains the JSON lexicon files the app uses: the app's own custom data types (under `lexicons/us/polhem`) and the Bluesky lexicons it depends on (under `lexicons/app` and `lexicons/com`). The `lex build` command turns them into TypeScript schemas in `src/lexicons`. See additional info in the `lexicons/LEXICONS-README.md` file.
 
 ## What's NOT included?
 

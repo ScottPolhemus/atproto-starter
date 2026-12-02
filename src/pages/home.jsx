@@ -11,7 +11,7 @@ import { useOAuth } from '../hooks/oauth'
 const EXAMPLE_POST_HREF = `/post?repo=polhem.us&rkey=3lhbmvufpft2h`
 
 export default function Home() {
-  const { agent, accountProfile } = useATProto()
+  const { bskyClient, accountProfile } = useATProto()
   const { client, session } = useOAuth()
   
   const logOut = React.useCallback(function() {
@@ -20,7 +20,7 @@ export default function Home() {
     })
   }, [client, session])
 
-  if (!agent) {
+  if (!bskyClient) {
     return (
       <p>Loading...</p>
     )

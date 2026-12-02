@@ -4,7 +4,9 @@ import { Link, useSearchParams } from 'wouter'
 import { useATProto } from '../hooks/atproto'
 import { useOAuth } from '../hooks/oauth'
 import { parseAtProtoUri } from '../utils/atproto'
-// Generated schema for the app's custom "post" lexicon (see lexicons/post.json)
+// Generated schema for Bluesky's "getProfile" API (see lexicons.json)
+import getProfile from '../lexicons/app/bsky/actor/getProfile'
+// Generated schema for the app's custom "post" lexicon (see lexicons/us/polhem/atproto-starter/post.json)
 import post from '../lexicons/us/polhem/atproto-starter/post'
 
 /*
@@ -17,7 +19,7 @@ import post from '../lexicons/us/polhem/atproto-starter/post'
 export default function Profile() {
   const [params] = useSearchParams()
   const { session } = useOAuth()
-  const { agent, lexClient } = useATProto()
+  const { bskyClient, lexClient } = useATProto()
   const [profile, setProfile] = React.useState()
   const [posts, setPosts] = React.useState()
   const [postsLoading, setPostsLoading] = React.useState(false)
@@ -25,17 +27,15 @@ export default function Profile() {
   const actor = params.get('actor')
   const isLoggedInUserProfile = !!session && profile?.did === session.sub
 
-  // Fetch user profile once ATProto agent is initialized
+  // Fetch user profile once bskyClient is initialized
   React.useEffect(
     function () {
-      if (agent && actor && !profile) {
+      if (bskyClient && actor && !profile) {
         // Fetch requested user profile from Bluesky API
-        agent.getProfile({ actor }).then((response) => {
-          setProfile(response.data)
-        })
+        bskyClient.call(getProfile, { actor }).then(setProfile)
       }
     },
-    [agent, actor, profile]
+    [bskyClient, actor, profile]
   )
 
   // Callback for refreshing posts list
