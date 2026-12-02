@@ -6,7 +6,7 @@ import react from '@vitejs/plugin-react'
 // Vite plugin for generating OAuth client metadata for AT Protocol
 function oAuthClientMetadata() {
   // Full hostname for the Glitch project, used for OAuth configuration. Replace with actual URL if using a custom domain.
-  const VITE_APP_HOST = `https://${process.env.PROJECT_DOMAIN}.glitch.me`
+  const VITE_APP_HOST = process.env.APP_HOST || `https://${process.env.PROJECT_DOMAIN}.glitch.me`
 
   // https://github.com/bluesky-social/atproto/tree/main/packages/oauth/oauth-client-browser#setup
   const metadata = {
